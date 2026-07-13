@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8a5cf6" />
+  <title>Florece</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Florece" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>Florece</h1>
+      <p id="subtitulo">para ti</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="hoy">Hoy</button>
+      <button class="tab-btn" data-tab="calorias">Calorías</button>
+      <button class="tab-btn" data-tab="consejos">Consejos</button>
+    </nav>
+
+    <main>
+      <section id="tab-hoy" class="tab-content active">
+        <div class="card frase-card">
+          <span class="card-label">Frase de hoy</span>
+          <p id="frase-del-dia"></p>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Consejo de hoy</span>
+          <span id="tip-categoria" class="chip"></span>
+          <p id="tip-del-dia"></p>
+        </div>
+
+        <div class="card meta-card">
+          <span class="card-label">Tu meta</span>
+          <p id="meta-info"></p>
+        </div>
+      </section>
+
+      <section id="tab-calorias" class="tab-content">
+        <div class="card resumen-card">
+          <span class="card-label">Hoy has consumido</span>
+          <p id="total-calorias">0 kcal</p>
+          <div class="barra-progreso">
+            <div id="barra-progreso-fill" class="barra-progreso-fill"></div>
+          </div>
+          <p id="meta-texto" class="texto-secundario"></p>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Agregar alimento</span>
+          <input type="text" id="buscador-alimento" placeholder="Ej: arroz, pollo, manzana..." autocomplete="off" />
+          <ul id="resultados-busqueda" class="lista-resultados"></ul>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Registro de hoy</span>
+          <ul id="lista-registro" class="lista-registro"></ul>
+          <p id="registro-vacio" class="texto-secundario">Aún no has registrado comidas hoy.</p>
+        </div>
+      </section>
+
+      <section id="tab-consejos" class="tab-content">
+        <div class="chips-categorias" id="chips-categorias"></div>
+        <div id="lista-consejos" class="lista-consejos"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-porcion" class="modal oculto">
+    <div class="modal-contenido">
+      <span class="card-label" id="modal-alimento-nombre"></span>
+      <label for="modal-gramos" id="modal-gramos-label">Cantidad (gramos)</label>
+      <input type="number" id="modal-gramos" min="1" step="1" />
+      <p id="modal-porcion-sugerida" class="texto-secundario"></p>
+      <p id="modal-calorias-preview" class="texto-secundario"></p>
+      <div class="modal-botones">
+        <button id="modal-cancelar" class="btn-secundario">Cancelar</button>
+        <button id="modal-agregar" class="btn-primario">Agregar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/phrases.js"></script>
+  <script src="js/foods.js"></script>
+  <script src="js/tips.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
